@@ -1,0 +1,277 @@
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cream"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- TOOLBAR -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingVertical="10dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="✈ BagBuddy"
+                android:textColor="@color/navy"
+                android:textSize="25sp"
+                android:textStyle="bold"/>
+
+            <Button
+                android:id="@+id/btnShare"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:text="↗ Share"
+                android:textAllCaps="false"
+                android:textColor="@color/navy"
+                android:backgroundTint="@color/light_blue"/>
+
+            <Button
+                android:id="@+id/btnAbout"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:text="About"
+                android:textAllCaps="false"
+                android:textColor="@color/navy"
+                android:backgroundTint="@color/yellow"/>
+
+        </LinearLayout>
+
+        <!-- WELCOME -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ready for takeoff? ✈"
+            android:textColor="@color/navy"
+            android:textSize="27sp"
+            android:textStyle="bold"
+            android:layout_marginTop="18dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Let's check your baggage allowance before you fly!"
+            android:textColor="@color/grey"
+            android:textSize="14sp"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="22dp"/>
+
+        <!-- CALCULATOR CARD -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="18dp"
+            android:background="@drawable/bg_card">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="YOUR FLIGHT DETAILS"
+                android:textColor="@color/navy"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:layout_marginBottom="18dp"/>
+
+            <!-- INPUT 1 -->
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Baggage Weight (kg)"
+                android:textColor="@color/dark_text"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp"/>
+
+            <EditText
+                android:id="@+id/etWeight"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:hint="Enter baggage weight"
+                android:inputType="numberDecimal"
+                android:paddingHorizontal="14dp"
+                android:background="@drawable/bg_input"
+                android:textColor="@color/dark_text"
+                android:textColorHint="@color/grey"/>
+
+            <!-- INPUT 2 -->
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ticket Class"
+                android:textColor="@color/dark_text"
+                android:textStyle="bold"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="8dp"/>
+
+            <RadioGroup
+                android:id="@+id/rgClass"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/rbEconomy"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Economy (20 kg)"
+                    android:checked="true"
+                    android:textColor="@color/dark_text"
+                    android:buttonTint="@color/blue"/>
+
+                <RadioButton
+                    android:id="@+id/rbBusiness"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Business (40 kg)"
+                    android:textColor="@color/dark_text"
+                    android:buttonTint="@color/blue"/>
+
+            </RadioGroup>
+
+            <!-- INPUT 3 -->
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Excess Baggage Rate (RM/kg)"
+                android:textColor="@color/dark_text"
+                android:textStyle="bold"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="8dp"/>
+
+            <EditText
+                android:id="@+id/etRate"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:hint="Enter rate per kg"
+                android:inputType="numberDecimal"
+                android:paddingHorizontal="14dp"
+                android:background="@drawable/bg_input"
+                android:textColor="@color/dark_text"
+                android:textColorHint="@color/grey"/>
+
+            <!-- CALCULATE BUTTON -->
+
+            <Button
+                android:id="@+id/btnCalculate"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:text="Calculate My Fee ✈"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:textAllCaps="false"
+                android:textSize="16sp"
+                android:layout_marginTop="25dp"
+                android:backgroundTint="@color/navy"/>
+
+            <Button
+                android:id="@+id/btnReset"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="Reset Calculator"
+                android:textAllCaps="false"
+                android:textColor="@color/navy"
+                android:backgroundTint="@color/light_blue"
+                android:layout_marginTop="8dp"/>
+
+        </LinearLayout>
+
+        <!-- RESULTS CARD -->
+
+        <LinearLayout
+            android:id="@+id/resultCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="18dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_card"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="YOUR BAGGAGE SUMMARY"
+                android:textColor="@color/navy"
+                android:textStyle="bold"
+                android:textSize="16sp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Excess Baggage Weight"
+                android:textColor="@color/grey"
+                android:layout_marginTop="20dp"/>
+
+            <TextView
+                android:id="@+id/tvExcess"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0 kg"
+                android:textColor="@color/navy"
+                android:textSize="23sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Excess Baggage Charge"
+                android:textColor="@color/grey"
+                android:layout_marginTop="18dp"/>
+
+            <TextView
+                android:id="@+id/tvCharge"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="RM 0.00"
+                android:textColor="@color/navy"
+                android:textSize="23sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Total Amount Payable (Including 8% Tax)"
+                android:textColor="@color/grey"
+                android:layout_marginTop="18dp"/>
+
+            <TextView
+                android:id="@+id/tvTotal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="RM 0.00"
+                android:textColor="@color/green"
+                android:textSize="27sp"
+                android:textStyle="bold"/>
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="* 8% service tax is included in the calculation."
+            android:textColor="@color/grey"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="20dp"/>
+
+    </LinearLayout>
+
+</ScrollView>
