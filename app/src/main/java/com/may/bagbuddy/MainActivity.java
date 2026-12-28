@@ -28,7 +28,7 @@ public class MainActivity extends Activity {
 
     // Replace this with your actual published website URL later
     private static final String APP_URL =
-            "https://YOURUSERNAME.github.io/bagbuddy/";
+            "https://github.com/mayanurnesha/bagbuddy";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
